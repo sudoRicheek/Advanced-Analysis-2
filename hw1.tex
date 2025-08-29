@@ -1,0 +1,114 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+
+\title{Homework 1 --  Due 31st January}
+\author{\textbf{Richeek Das -- 66113700}}
+
+\begin{document}
+
+\maketitle
+
+\textbf{Problem 1. } This follows easily using Cauchy-Schwarz inequality:
+
+\begin{gather*}
+    |\langle x_n,y_n \rangle - \langle x,y \rangle| = |\langle x_n, y_n-y \rangle 
+ + \langle x_n -x, y \rangle| \\
+ \leq |\langle x_n, y_n-y \rangle| 
+ + |\langle x_n -x, y \rangle| \quad \text{ by triangle ineq} \\
+ \leq \lVert x_n\rVert \lVert y_n-y \rVert + \lVert y \rVert \lVert y_n -y\rVert \quad \text{ by Cauchy Schwarz}
+\end{gather*}
+
+Now we know that $\lVert x_n -x \rVert \rightarrow 0$ and $\lVert y_n -y \rVert \rightarrow 0$ as  $n\rightarrow 0$. Hence $\lVert x_n\rVert \lVert y_n-y \rVert + \lVert y \rVert \lVert y_n -y\rVert \rightarrow 0$ and $|\langle x_n,y_n \rangle - \langle x,y \rangle| \rightarrow 0$
+\\~
+
+\textbf{Problem 2. } 
+
+\begin{gather*}
+    \lVert x+y \rVert^2 = \langle x + y , x + y \rangle = \lVert x \rVert^2 + \langle x, y \rangle + \langle y, x \rangle + \lVert y \rVert^2 \quad \text{ by prop 1,3}\\
+    \lVert x-y \rVert^2 = \langle x - y , x - y \rangle = \lVert x \rVert^2 - \langle x, y \rangle - \langle y, x \rangle + \lVert y \rVert^2 \quad \text{ by prop 1,3}\\
+    \lVert x+y \rVert^2 + \lVert x-y \rVert^2 = 2\lVert x \rVert^2 + 2\lVert y \rVert^2
+\end{gather*}
+\\~
+
+\textbf{Problem 3. } 
+
+\textbf{(a). } $Y_1, Y_2$ are closed subspaces in $X$. Therefore, we can take any sequence $\{y_n\} \in  Y_1 \cap Y_2$. Since $Y_1 \cap Y_2 \subset X$ and $X$ is complete (hilbert), we have $\{y_n\} \rightarrow y$, where $y \in X$. Now, since $Y_1, Y_2$ are closed subspaces, $y \in Y_1, Y_2$, hence $y\in Y_1 \cap Y_2$ and $Y_1 \cap Y_2$ is closed.
+\\~
+
+\textbf{(b). } Assume $x \in (\overline{Y_1+ Y_2})^{\perp}$. Then:
+\begin{gather*}
+    \forall y \in \overline{Y_1+Y_2}, \langle x, y \rangle = 0\\
+    \implies \langle x, y_1 \rangle =0, \quad \langle x, y_2 \rangle = 0\quad  \forall y_1 \in Y_1 \text{ and } y_2 \in Y_2
+\end{gather*}
+since $Y_1 \cup Y_2 \subset \overline{Y_1+Y_2}$. Therefore $x \in Y_1^{\perp} \cap Y_2^{\perp}$.
+\\~
+
+Assume $x \in Y_1^{\perp} \cap Y_2^{\perp}$. Then:
+\begin{gather*}
+    \forall y_1 \in Y_1, y_2 \in Y_2, \langle x, y_1 \rangle =0, \langle x, y_2 \rangle=0
+\end{gather*}
+Now, consider any sequence $\{y_n\} \in Y_1+ Y_2$. Each such $y_n$ can be written as $y_{1n} + y_{2n}$, where $y_{1n} \in Y_1$ and $y_{2n} \in Y_2$. Therefore, $\langle x, y_n\rangle = \langle x, y_{1n}\rangle + \langle x, y_{2n}\rangle = 0$. Now, $\{y_{1n}\} \rightarrow y_1 \in Y_1$ and $\{y_{2n}\} \rightarrow y_2 \in Y_2$, since they are closed subspaces. And $\{y_n\} \rightarrow y \in \overline{Y_1+ Y_2}$. Hence, $\langle x, y \rangle = 0$, and $x \in (\overline{Y_1+ Y_2})^{\perp}$.
+\\~
+
+\textbf{(c). } This follows easily from (b). Note: $Y_1, Y_2, \overline{Y_1^{\perp} + Y_2^{\perp}}$ are closed subspaces of $X$. Hence, define $Y_1' = Y_1^{\perp}, Y_2' = Y_2^{\perp}$. Since $Y_1', Y_2'$ are closed subspaces of $X$ we can use them in (b):
+\begin{gather*}
+    Y_1'^{\perp} \cap Y_2'^{\perp} = (\overline{Y_1'+ Y_2'})^{\perp}\\
+    \implies Y_1 \cap Y_2 = (\overline{Y_1^{\perp}+ Y_2^{\perp}})^{\perp}\\
+    \implies (Y_1 \cap Y_2)^{\perp} = \overline{Y_1^{\perp}+ Y_2^{\perp}}
+\end{gather*}
+
+
+\textbf{Problem 4. } 
+
+$\Leftarrow$
+\\~
+
+If $\{x_n\}$ converges weakly to $x$ and $\lVert x_n\lVert \rightarrow \lVert x \lVert$, then:
+\begin{gather*}
+    \langle x_n, y \rangle \rightarrow \langle x, y \rangle \\
+    \langle x_n, x \rangle \rightarrow \langle x, x \rangle = \lVert x \rVert^2
+\end{gather*}
+
+Now:
+\begin{gather*}
+    \lVert x_n- x\rVert^2 = \langle x_n-x, x_n-x \rangle = \lVert x_n \rVert^2 - \langle x, x_n \rangle - \langle x_n, x \rangle + \lVert x \rVert^2 \\
+    \lVert x_n- x\rVert^2 \rightarrow \lVert x \rVert^2 - \lVert x \rVert^2 - \lVert x \rVert^2 + \lVert x \rVert^2 = 0\\
+    x_n \rightarrow x
+\end{gather*}
+
+$\Rightarrow$
+\\~
+
+If $x_n \rightarrow x$, then $\langle x_n, y \rangle \rightarrow \langle x, y \rangle$ by Problem 1. And $\lVert x_n\lVert \rightarrow \lVert x \lVert$ is trivial.
+\\~
+
+\textbf{Problem 5. } By Lemma in lecture 2, given a non-empty closed convex subset K of a Hilbert space X and a point $z \in X \backslash K$, there is a unique point $y_z\in K$ that is closer to $z$ than any other point of $K$. Hence, for each $z \in X \backslash K$,we can define:
+\begin{gather*}
+    y_z := \arg \min_{y\in K} \lVert z - y \rVert\\
+    h_z := \{x \in X: \langle x - y_z, y_z - z \rangle \geq 0\}
+\end{gather*}
+That is for every $z \in X \backslash K$ we have a half space $h_z$. Now, $\forall y\in K, y \in h_z, \forall z \in X\backslash K$, but $\forall z\in X\backslash K, z \notin h_z$. Hence,
+\begin{gather*}
+    K = \bigcap_{z\in X \backslash K} \{x\in X: \langle x - y_z, y_z - z \rangle \geq 0\}
+\end{gather*}
+where $y_z := \arg \min_{y\in K} \lVert z - y \rVert$.
+\\~
+
+\textbf{Claim: } $\forall y\in K, y \in h_z, \forall z \in X\backslash K$
+\begin{gather*}
+    \forall x \in K, \langle x - y_z, y_z - z \rangle = \langle x - z - (y_z - z), y_z - z \rangle \\
+    = \langle x - z, y_z - z \rangle - \langle y_z - z, y_z - z \rangle \\
+    = \langle x - z, y_z - z \rangle - \lVert y_z - z \rVert^2 \geq 0 \\
+    \text{ since } y_z \text{ achieves the minima on } \langle x - z, y_z - z \rangle, \forall x \in K 
+\end{gather*}
+
+
+\end{document} 

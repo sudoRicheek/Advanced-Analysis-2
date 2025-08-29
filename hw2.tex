@@ -1,0 +1,145 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+
+\title{Homework 2 --  Due 7th Feb}
+\author{\textbf{Richeek Das -- 66113700}}
+
+\begin{document}
+
+\maketitle
+
+\textbf{Problem 1. } 
+\begin{gather*}
+    T(ax+by) = aT(x) + bT(y) \text{ and } S(ax+by) = aS(x) + bS(y) \quad \forall a,b \in \R; x,y \in X\\
+    TS(ax+by) = T(S(ax+by)) = T(aS(x) + bS(y)) = aTS(x) + bTS(y)
+\end{gather*}
+Hence, $TS$ is linear.
+
+\begin{gather*}
+    \exists c_T, c_S \in \R : \lVert T(x) \rVert_X \leq c_T \lVert x \rVert_X \text{ and } \lVert S(x) \rVert_X \leq c_S \lVert x \rVert_X, \forall x \in X\\
+    \implies \lVert TS(x) \rVert_X = \lVert T(S(x)) \rVert_X \leq c_T \lVert S(x) \rVert_X \leq c_Tc_S \lVert x \rVert_X
+\end{gather*}
+Therefore, $TS$ is also a bounded operator.
+
+\begin{gather*}
+    \langle TS(x), y \rangle = \langle T(S(x)), y \rangle = \langle S(x), T^*(y) \rangle\\
+    = \langle x, S^*(T^*(y)) \rangle = \langle x, S^*T^*(y)\rangle
+\end{gather*}
+Hence $(TS)^* = S^*T^*$.
+\\~
+
+\textbf{Problem 2. } 
+\begin{gather*}
+    K = \{x \in X: l(x) = 0\}\\
+    K^{\perp} = \{y \in X: \langle x, y \rangle = 0, \forall x \in K\}
+\end{gather*}
+Let $z \in K^{\perp}$ (always non-empty). Then $\forall x\in K^{\perp}, x - \frac{l(x)}{l(z)} z \in K$, since $l(x - \frac{l(x)}{l(z)} z) = 0$. But since $x,z \in K^{\perp}, x - \frac{l(x)}{l(z)} z \in K^{\perp}$. Therefore $x - \frac{l(x)}{l(z)} z = 0 \implies x = \frac{l(x)}{l(z)} z$. That is all the elements of $K^{\perp}$ lie on a line, hence dimension is 1.
+\\~
+
+\textbf{Problem 3. }
+\begin{gather*}
+    K = \{x\in X: l_1(x)= 0\} = \{x\in X: l_2(x)= 0\}
+\end{gather*}
+Pick any $x_0 \in K^{\perp}$. We can define the scalar:
+\begin{gather*}
+    c = \frac{l_1(x_0)}{l_2(x_0)}
+\end{gather*}
+Now for any $x \notin K$, we can express $x$ as:
+\begin{gather*}
+    x = \lambda_1 y + \lambda_2 x_0
+\end{gather*}
+for some $y \in K$ and scalars $\lambda_1,\lambda_2$. Now:
+\begin{gather*}
+    l_1(x) = \lambda_1 l_1(y) + \lambda_2l_1(x_0) = \lambda_2l_1(x_0)\\
+    l_2(x) = \lambda_1 l_2(y) + \lambda_2l_2(x_0) = \lambda_2l_2(x_0)\\
+    l_1(x) = \lambda_2cl_2(x_0) = cl_2(x)
+\end{gather*}
+For any $x \in K : l_1(x) = l_2(x) = 0$. Therefore $l_1 = cl_2$ for all $x\in X$.
+\\~
+
+\textbf{Problem 4. } T is a bounded linear operator on Hilbert Space X. Bilinear form: $B_T(x,y) := \langle Tx, y \rangle, \forall x,y \in X$.
+\\~
+
+(a).
+\begin{gather*}
+    B_T(ax+by, y') = \langle T(ax+by), y' \rangle = \langle aTx+bTy, y' \rangle\\
+    = a\langle Tx, y' \rangle + b\langle Ty, y' \rangle = aB_T(x,y') + bB_T(y,y')
+\end{gather*}
+Hence, $B_T$ is linear in $x,\,\forall a,b \in \C$
+\\~
+
+Now since, $T$ is a bounded linear operator, there is a unique bounded linear functional adjoint $T^*$  
+\begin{gather*}
+    B_T(x', ax+by) = \langle Tx', ax+by \rangle = \langle x', T^*(ax+by) \rangle\\
+    = \langle x', aT^*x+bT^*y \rangle = \overline{\langle aT^*x+bT^*y, x' \rangle}\\
+    = \overline{a\langle T^*x, x' \rangle} + \overline{b\langle T^*y, x' \rangle}\\
+    = \bar{a}\langle x', T^*x \rangle + \bar{b}\langle x', T^*y \rangle\\
+    = \bar{a}\langle Tx', x \rangle + \bar{b}\langle Tx', y \rangle\\
+    = \bar{a}B_T(x',x) + \bar{b}B_T(x',y)
+\end{gather*}
+Hence, $B_T$ is conjugate linear in $y,\, \forall a,b\in\C$.
+\\~
+
+We can use Cauchy-Schwarz to bound $B_T$:
+\begin{gather*}
+    |B_T(x,y)| = |\langle Tx, y\rangle| \leq \lVert Tx\rVert \lVert y \rVert, \, \forall x,y \in X
+\end{gather*}
+Now since $T$ is bounded we have:
+\begin{gather*}
+    \lVert Tx\rVert \leq \lVert T \rVert \lVert x\rVert\\
+    \implies |B_T(x,y)| \leq \lVert T \rVert \lVert x\rVert\lVert y \rVert
+\end{gather*}
+
+(b). Define a functional for each $y\in X : f_y(x) = B(x,y)$. Clearly it is linear and bounded:
+\begin{gather*}
+    f_y(ax+bz) = B(ax+bz, y) = aB(x,y) + bB(z,y)\\
+    |f_y(x)| = |B(x, y)| \leq C\lVert y \rVert \lVert x \rVert
+\end{gather*}
+Now, by Riesz Representation Theorem, since $f_y$ is a bounded linear functional on the Hilbert space $X$. There exists a unique $h_y \in X: f_y(x) = \langle x, h_y \rangle, \, \forall x \in X$. Define $T^*(y) = h_y, \, \forall y \in X$. Let's show $T^*$ is linear:
+\begin{gather*}
+    B(x, ay_1+by_2) = \langle x, T^*(ay_1+by_2) \rangle\\
+    B(x, ay_1+by_2) = \bar{a}B(x,y_1) + \bar{b}B(x,y_2)\\
+    = \bar{a}\langle x,T^*y_1\rangle + \bar{b}\langle x,T^*y_2\rangle\\
+    = \langle x,aT^*y_1 + bT^*y_2\rangle\\
+    \implies T^*(ay_1+by_2) = aT^*y_1 + bT^*y_2 ,\,\forall x,y_1,y_2 \in X 
+\end{gather*}
+Let's show $T^*$ is bounded:
+\begin{gather*}
+    |B(x,y)| = |\langle x, T^*y\rangle| \leq \lVert x \rVert \lVert T^*y \rVert \leq C \lVert x \rVert \lVert y \rVert\\
+    \lVert T^* y \rVert \leq C \lVert y\rVert\\
+    \implies \frac{\lVert T^* y \rVert}{\lVert y\rVert} \leq C \, \forall \lVert y \rVert \neq 0\\
+    \lVert T^* \rVert = \sup_{\lVert y \rVert = 1} \lVert T^* y\rVert \leq C
+\end{gather*}
+
+Now since $C$ is the optimal constant, there exist sequences $x_n, y_n$ with $\lVert x_n \rVert = \lVert y_n \rVert = 1$ and  $|B(x_n,y_n)| \rightarrow C$
+\begin{gather*}
+    C = \lim_{n \to \infty} |B(x_n,y_n)| \leq \lim_{n \to \infty} |\langle x_n, T^*y_n\rangle| \leq \lim_{n \to \infty} \lVert x_n \rVert \lVert T^*y_n\rVert\\
+    = \lim_{n \to \infty} \lVert T^*y_n\rVert \leq \lVert T^* \rVert\\
+    \implies \lVert T^* \rVert = C
+\end{gather*}
+Therefore $T^*$ is linear and bounded and hence it has a unique adjoint $T$, that is linear and bounded as well. Thus, there exists a unique linear operator $T$ such that $B = B_T$ and $\lVert T \rVert = \lVert T^* \rVert = C$.
+\\~
+
+\textbf{Problem 5. } Let $T: X \to X$ be a bounded linear operator. For any $x \in X$ with $\lVert x \rVert = 1$:
+\begin{gather*}
+    \lVert Tx \rVert^2 = \langle Tx, Tx \rangle = \langle x, T^*Tx \rangle \leq \lVert x \rVert \lVert T^*Tx \rVert = \lVert T^*Tx \rVert \leq \lVert T^* \rVert \lVert T \rVert \lVert x \rVert = \lVert T^* \rVert \lVert T \rVert
+\end{gather*}
+Taking supremum over all $x \in X, \lVert x \rVert = 1: \lVert T \rVert^2 \leq \lVert T^*T\rVert$. Also $\lVert T^*T \rVert \leq \lVert T^* \rVert \lVert T \rVert = \lVert T \rVert^2$. This implies $\lVert T \rVert^2 = \lVert T^*T\rVert$.
+\\~
+
+Similarly, we can replace $T$ with $T^*$ in the above equation:
+\begin{gather*}
+    \lVert T \rVert^2 = \lVert T^*T\rVert = \lVert TT^*\rVert = \lVert T^*\rVert^2
+\end{gather*}
+
+
+\end{document} 

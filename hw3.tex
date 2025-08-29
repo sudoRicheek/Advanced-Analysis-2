@@ -1,0 +1,111 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+
+\title{Homework 3 --  Due 28th Feb}
+\author{\textbf{Richeek Das -- 66113700}}
+
+\begin{document}
+
+\maketitle
+
+\textbf{Problem 1. } Let's show there exists $x \in \C^n : \lVert x \rVert_p = n^{\frac{1}{p} - \frac{1}{q}} \lVert x \rVert_q$
+
+Choose $x = (1, 1, \cdots, 1, 1) \in \C^n$. Then, 
+\begin{gather*}
+    \lVert x \rVert_p = (1 + 1 + \cdots + 1)^{1/p} = n^{\frac{1}{p}}\\
+    n^{\frac{1}{p} - \frac{1}{q}}\lVert x \rVert_q = n^{\frac{1}{p} - \frac{1}{q}}(1 + 1 + \cdots + 1)^{1/q} = n^{\frac{1}{p}}\\
+\end{gather*}
+
+Choose $x = (1, 0, 0, \cdots, 0) \in \C^n$. Then,
+\begin{gather*}
+    \lVert x \rVert_p = (1 + 0 + \cdots + 0)^{1/p} = 1^{\frac{1}{p}} = 1\\
+    \lVert x \rVert_q = (1 + 0 + \cdots + 0)^{1/q} = 1^{\frac{1}{q}} = 1\\
+\end{gather*}
+Hence, both the inequalities are tight.
+\\~
+
+\textbf{Problem 2. } $\{x_k\} \subset \R^n$ where $x_k = (x_k^1, \cdots, x_k^n)$.
+
+(a) Let $\{x_k\}$ be unbounded in $\R^n$ in l2 sense. Assume $\forall m, 1 \leq m \leq n$, $\{x_k^m\}$ is bounded.
+\begin{gather*}
+    \forall m\in \{1, \cdots, n\}, \exists M_m > 0: |x_k^m| \leq M_m, \forall k\in\N
+\end{gather*}
+
+Norm on $\R^n$ is $\lVert x_k \rVert = \sqrt{(x_k^1)^2 + \cdots + (x_k^n)^2}$. By boundedness of each coordinate we get:
+\begin{gather*}
+    \lVert x_k \rVert = \sqrt{\sum_m (x_k^m)^2} \leq \sqrt{\sum_m M_m^2} \quad(\text{finite constant})
+\end{gather*}
+This implies the sequence in $\R^n$ is also bounded, which is a contradiction.
+\\~
+
+(b) The limit of $|x_k^m|$ might not exist. So we provide a counterexample:
+
+\begin{gather*}
+    x_k = (k\sin k, k\cos k, 0, 0, \cdots, 0)\\
+    \lVert x_k \rVert = \sqrt{(k \sin k)^2  + (k \cos k)^2 + 0} = \sqrt{k^2} = k\\
+    \text{Therefore, } \lim_{k\to \infty} \lVert x_k \rVert = \infty
+\end{gather*}
+However,
+\begin{gather*}
+    \lim_{k \to \infty} |k \sin k| \text{ and } \lim_{k \to \infty} |k \cos k| \text{ do not exist}.
+\end{gather*}
+So they do not converge to $\infty$ and rest $\forall m, 3 \leq m \leq n, |x_k^m| = 0, \forall k$.
+\\~
+
+\textbf{Problem 3. } First, we need to show that $\exists x_0 \in \R^n: \{x_0\} \subset \cap_{k=1}^{\infty} F_k$. And then we show uniqueness.
+\\~
+
+Each $F_k$ is compact and nonempty $\in \R^n$. Since $F_1$ is compact, it is closed and bounded. Consider a sequence $\{x_k\}: x_k \in F_k$. Now since $\lim_{k\to \infty} \text{diam}(F_k) = 0 \implies \lim_{k\to \infty} \sup_{x,y \in F_k} \lVert x - y \rVert = 0$. 
+\\~
+
+\textbf{Claim: } $\{x_k\}$ is cauchy.
+
+\textbf{Proof: } $\forall \varepsilon > 0, \exists N: \forall m > n \geq N: \forall x_m\in F_m (\text{hence also } F_n), x_n\in F_n, \lVert x_m-x_n \rVert < \varepsilon$. Therefore, $\{x_k\}: x_k \in F_k$ is Cauchy.
+\\~
+
+Now since $\R^n$ is complete, $\exists x_0 \in R^n: x_k \to x_0$. Therefore, we have convergence and clearly $x_0 \in F_k, \forall k$ by nested compact set theorem. $x_0 \in \cap_{k=1}^{\infty} F_k$. 
+\\~
+
+\textbf{Uniqueness: } Assume $\exists x_0, y_0 \in \cap_{k=1}^{\infty} F_k$ and $x_0\neq y_0$. Then $\lim_{k \to \infty} \text{diam}(F_k) = 0$ is contradicted, since $\lVert x_0-y_0 \rVert > 0$. If not, then $x_0 = y_0$.
+\\~
+
+\textbf{Problem 4. } (a) Let $(x_0,y_0) \in A \times B$. Since $A$ is open in $\R^n$, then $\exists \varepsilon_a > 0: B_{\varepsilon_a}^n(x_0) \subset A$. Similarly, since $B$ is open in $\R^m$, $\exists \varepsilon_b > 0 : B_{\varepsilon_b}^m (y_0) \subset B$. Here the balls are defined with respect to $L_2$ norm.
+
+Now consider the open ball $B_{r}^{n+m}((x_0,y_0)) \in \R^{n+m}$ with radius $r = \min(\varepsilon_a, \varepsilon_b)$. For any $(x,y) \in B_{r}^{n+m}((x_0,y_0))$:
+\begin{gather*}
+    \lVert (x,y) - (x_0,y_0) \rVert = \sqrt{\lVert x-x_0\rVert^2 + \lVert y-y_0 \rVert^2} < r
+\end{gather*}
+
+Therefore $\lVert x-x_0 \rVert < r \leq \varepsilon_a$. Therefore $x \in B_{\varepsilon_a}^n(x_0) \subset A$ and similarly $y \in B_{\varepsilon_b}^n(y_0) \subset B$. Thus, $(x,y) \in A \times B$. Hence $A \times B$ is open.
+\\~
+
+(b) If $A,B$ are closed then they are complete, since they are in $\R^n,\R^m$ spaces. We take a convergent sequence $(x_k,y_k)$ in $A \times B: (x_k,y_k) \to (x,y)$ in $\R^{n+m}$. Since $x_k \in A$ and $y_k \in B$ and $A,B$ are complete, $x \in A, y \in B$. Therefore, $(x,y) \in A \times B$. Hence $A \times B$ is closed.
+\\~
+
+\textbf{Problem 5. } Let $E \subset \R^2$ be a bounded set. We denote $\pi_x E = \{x \in \R: (x,y) \in E \text{ for some } y \in \R\}$ as the projection of $E$ onto the $x$-axis.
+\\~
+
+(a) If $E \subset \R^2$ is compact, it is bounded and closed (Heine-Borel on any metric space). Now since, $E$ is bounded, $\exists a,b,c,d \in \R: E \subset [a,b] \times [c,d]$. This implies $\pi_x E \subset [a,b]$ and $\pi_y E \subset [c,d]$. Hence the projections are bounded. 
+
+Now, consider two convergent sequences $\{x_n\}$ and $\{y_n\}$, $x_n \in \pi_x E$ and $y_n \in \pi_y E$. $x_n \to x$ and $y_n \to y$. Since $\R$ is complete, $x,y \in \R$. Now clearly, $(x_n,y_n) \in E$ and since $E$ is complete, we have $(x_n,y_n) \to (x_0,y_0)$ where $(x_0,y_0) \in E$. That is $x_0 \in \pi_x E$ and $y_0 \in \pi_y E$. Therefore, by uniqueness of limit in $\R$, $x=x_0$ and $y=y_0$.
+
+Therefore by Heine Borel in $\R$, the projections are closed, bounded and hence compact.
+\\~
+
+(b) No. Consider $E = \{(x,y) \in \R^2: 0 < x^2 + y^2 \leq 1\}$. This is not closed and hence by Heine Borel this is not compact. This is not closed because we can take convergent sequences which converge to $(0,0)$, but $(0,0) \notin E$.
+
+However, $\pi_xE = [-1, 1]$ and $\pi_y E = [-1, 1]$. Hence, both are closed and bounded and compact in $\R$.
+
+
+
+\end{document} 

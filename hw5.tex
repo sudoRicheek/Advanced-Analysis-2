@@ -1,0 +1,191 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+
+\title{Homework 5 --  Due 21st March}
+\author{\textbf{Richeek Das -- 66113700}}
+
+\begin{document}
+
+\maketitle
+
+\textbf{Problem 1. } (a)
+\begin{gather*}
+    \partial_x f = y \sin \frac{1}{x^2 + y^2} + xy \cos \frac{1}{x^2+y^2} \cdot \left( - \frac{2x}{(x^2+y^2)^2} \right)
+\end{gather*}
+Now, $\partial_x f(x,0) = 0$ (that is along $y=0$). Also, evaluating along $y=x$
+$$\partial_x f(x,x) = x \sin \frac{1}{2x^2} + x^2 \cos \frac{1}{2x^2} \cdot \left( - \frac{1}{2x^3} \right) = x \sin \frac{1}{2x^2} - \frac{1}{2x} \cos \frac{1}{2x^2}$$
+The limit does not exist along $y=x$, since $\sin\frac{1}{2x^2}$ and $\cos \frac{1}{2x^2}$ don't exist as $x\to 0$. Therefore $\partial_x f$ is not continuous at $(0,0)$.
+\\~
+
+(b) Consider a linear map to zeros. That is we want to check the limit:
+\begin{gather*}
+    \lim_{(x,y) \to (0,0)} \frac{f(x,y) - f(0,0) - (D_{(0,0) f)}\lVert (x,y) - (0,0)\rVert}{\lVert (x,y) - (0,0) \rVert}\\
+    = \lim_{(x,y) \to (0,0)} \frac{f(x,y)}{\sqrt{x^2+y^2}}
+\end{gather*}
+Now, 
+\begin{gather*}
+    f(x,y) = xy\sin \frac{1}{x^2+y^2} \leq |xy| \text{ and } xy\sin \frac{1}{x^2+y^2} \geq -|xy|
+\end{gather*}
+Therefore,
+\begin{gather*}
+    \lim_{(x,y) \to (0,0)} \frac{f(x,y)}{\sqrt{x^2+y^2}} \leq \lim_{(x,y) \to (0,0)} \frac{|xy|}{\sqrt{x^2+y^2}}\\
+    \leq \lim_{(x,y) \to (0,0)} |x|\frac{|y|}{\sqrt{x^2+y^2}} \leq  \lim_{(x,y) \to (0,0)} |x|\cdot 1 = 0
+\end{gather*}
+Similarly, we can show that $\lim_{(x,y) \to (0,0)} \frac{f(x,y)}{\sqrt{x^2+y^2}} \geq 0$. Therefore, the limit is $0$ and $f$ is differentiable at $(0,0)$.
+\\~
+
+\textbf{Problem 2. } (a) $\Rightarrow$
+\begin{gather*}
+    \lim_{h\to 0} \frac{f(x+h) - f(x)}{h} = f'(x)
+\end{gather*}
+Let's have $g(h) = f'(x)h +f(x)$. Then,
+\begin{gather*}
+    \lim_{h\to 0^-} \frac{f(x+h) - g(h)}{|h|} = \lim_{h\to 0^-} \frac{f(x+h) - f(x) - hf'(x)}{-h}\\
+    = \lim_{h\to 0^-} -\frac{f(x+h) - f(x)}{h} + f'(x) = 0
+\end{gather*}
+And,
+\begin{gather*}
+    \lim_{h\to 0^+} \frac{f(x+h) - g(h)}{|h|} = \lim_{h\to 0^+} \frac{f(x+h) - f(x) - hf'(x)}{h}\\
+    = \lim_{h\to 0^+} \frac{f(x+h) - f(x)}{h} - f'(x) = 0
+\end{gather*}
+Therefore we proved the existence of such a function $g$.
+\\~
+
+$\Leftarrow$
+\\~
+
+Assume $\exists g(h) = mh + b$ such that $\lim_{h \to 0} \frac{f(x+h) - g(h)}{|h|} = 0$. Then,
+\begin{gather*}
+    \lim_{h \to 0} \frac{f(x+h) - (mh+b)}{|h|} = 0\\
+    \implies \lim_{h \to 0^+} \frac{f(x+h) - (mh+b)}{h} = 0 \text{ and } \lim_{h \to 0^-} \frac{f(x+h) - (mh+b)}{-h} = 0
+\end{gather*}
+Since this limit exists, it must be the case that $b = f(x)$ by L'Hospital. Thus,
+\begin{gather*}
+    \lim_{h \to 0^{+}} \frac{f(x+h) - (mh + f(x))}{h}\\
+    \implies \lim_{h \to 0^{+}} \frac{f(x+h) - f(x)}{h} = m
+\end{gather*}
+And $\lim_{h \to 0^{-}} \frac{f(x+h) - f(x)}{h} = m$. Therefore, $f$ is differentiable at $x$ and $f'(x) = m$
+\\~
+
+(b) Uniqueness.
+\\~
+
+Suppose there are 2 such functions, $g_1(h) = m_1 h +b_1$ and $g_2(h) = m_2 h +b_2$. Then,
+\begin{gather*}
+    \lim_{h\to 0} \frac{f(x+h) - g_1(h)}{|h|} = 0 \text{ and } \lim_{h\to 0} \frac{f(x+h) - g_2(h)}{|h|} = 0\\
+    \implies \lim_{h\to 0} \frac{g_2(h) - g_1(h)}{|h|} = 0
+    \implies \lim_{h\to 0} \frac{m_2h + b_2 - m_1h - b_1}{|h|}
+\end{gather*}
+Now, for the individual limits to exist we know that $b_1=b_2=f(x)$:
+\begin{gather*}
+    \implies \lim_{h\to 0} \frac{(m_2 - m_1)h}{|h|} = 0
+    \implies m_1 = m_2
+\end{gather*}
+Therefore, $g_1(h) = g_2(h)$. Hence such functions are unique.
+\\~
+
+\textbf{Problem 3.} $\Rightarrow$
+\\~
+
+We use the chain rule for this:
+\begin{gather*}
+    \frac{\partial}{\partial t} f(tx,ty,tz) = \frac{\partial f}{\partial (tx)} \frac{\partial (tx)}{\partial x} + \frac{\partial f}{\partial (ty)} \frac{\partial (ty)}{\partial y} + \frac{\partial f}{\partial (tz)} \frac{\partial (tz)}{\partial z}\\
+    \frac{\partial}{\partial t} t^n f(x,y,z) = nt^{n-1}f(x,y,z)
+\end{gather*}
+Now, set $t=1$:
+\begin{gather*}
+    \frac{\partial f}{\partial x} + \frac{\partial f}{\partial y} + \frac{\partial f}{\partial z} = nf(x,y,z)
+\end{gather*}
+
+$\Leftarrow$
+\\~
+
+$x\partial_x f + y\partial_y f + z\partial_z f = nf(x,y,z)$. Now let $g(t) = f(tx,ty,tz)$. Then,
+\begin{gather*}
+    \frac{dg}{dt} = x\frac{\partial f}{\partial (tx)} + y\frac{\partial f}{\partial (ty)} + z\frac{\partial f}{\partial (tz)}
+\end{gather*}
+Now, lets substitute $x\to tx,y\to ty,z\to tz$ in $x\partial_x f + y\partial_y f + z\partial_z f = nf(x,y,z)$.
+\begin{gather*}
+    tx\partial_{tx} f + ty\partial_{ty} f + tz\partial_{tz} f = nf(tx,ty,tz)\\
+    \implies x\partial_{tx} f + y\partial_{ty} f + z\partial_{tz} f = nt^{-1}f(tx,ty,tz) \\
+    \implies \frac{dg}{dt} = nt^{-1}f(tx,ty,tz) = nt^{-1}g(t)
+\end{gather*}
+Solving the differential equation:
+\begin{gather*}
+    \frac{dg}{g} = n\frac{dt}{t}\\
+    \implies \ln |g| = n \ln |t| + C\\
+    \implies g(t) = \exp(n\ln t + C) =  t^n\exp{C}
+\end{gather*}
+Since, $g(t) = f(tx,ty,tz)$ we have $f(tx,ty,tz) = t^n \exp{C}$. Now when, $t=1, f(x,y,z) = \exp{C}$
+\begin{gather*}
+    f(tx,ty,tz) = t^n f(x,y,z)
+\end{gather*}
+Therefore $f$ is homogeneous of order $n$.
+\\~
+
+\textbf{Problem 4. } (a) Let $\phi(t) = \frac{1}{t}$, then $\phi'(t) = -\frac{1}{t^2}$ if $t\neq 0$.
+\begin{gather*}
+    \frac{1}{g(x)} = \phi(g(x))
+\end{gather*}
+By chain rule,
+\begin{gather*}
+    D_p \left(\frac{1}{g}\right) = \phi'(g(p)) \circ D_p g \\
+    = -\frac{D_p g}{g(p)^2} \text{ since } g(p)\neq 0\\
+\end{gather*}
+
+(b) let $F(x) = \frac{f(x)}{g(x)}$. Now both $f(x)$ and $\frac{1}{g(x)}$ are differentiable at $p$, so we apply the product rule:
+\begin{gather*}
+    D_p\left( \frac{f}{g} \right)(y) = D_p f(y)\cdot \frac{1}{g(p)} + f(p)\cdot D_p\left(\frac{1}{g}\right)(y)\\
+    = D_p f(y)\cdot \frac{1}{g(p)} + f(p)\cdot -\frac{D_p g(y)}{g(p)^2} \\
+    = \frac{1}{g(p)^2} [g(p) D_p f(y) - f(p)D_pg(y)] \quad \forall y \in \R^n
+\end{gather*}
+Note that the fact that both are differentiable at $p$, is because in both cases we can apply the chain rule and the individual functions are differentiable.
+\\~
+
+\textbf{Problem 5. } Since, $D$ is open, convex and $f$ is differentiable on $D$, by MVT, $\forall x,y\in D$ there exists a point $c \in D$ s.t.
+\begin{gather*}
+    f(x) - f(y) = J_cf (x-y)\\
+    \implies |f(x) - f(y)| = |J_cf (x-y)|\\
+    \implies |f(x) - f(y)| \leq \lVert J_cf \rVert \lVert x-y \rVert \quad \text{since } J_cf \text{ is a linear operator}\\
+    \implies |f(x) - f(y)| \leq M \lVert x-y \rVert
+\end{gather*}
+since, $\lVert J_pf \rVert \leq M, \forall p\in D$.
+\\~
+
+(b) Suppose $\lVert J_p f\rVert > 1$ at some point $p \in D$. By definition of operator norm, there exists a vector $v \in \R^n, \lVert v \rVert = 1$ s.t. $\lvert J_p fv\rvert = 1+\varepsilon$, where $\varepsilon>0$.
+\\~
+
+Let $x = p + \delta v$ for some $\delta > 0$ such that $x \in D$ (This is allowed by the fact that D is open). Then $x - p = \delta v$ and $\lVert x - p\rVert = \delta \lVert v\rVert = \delta$.
+\\~
+
+By definition of derivative:
+\begin{gather*}
+    \lim_{\delta \to 0} \frac{|f(x) - f(p) -J_pf(x-y)|}{\lVert x-y \rVert} = 0
+\end{gather*}
+Therefore, there exists sufficiently small $\delta > 0$ s.t.
+\begin{gather*}
+    \frac{|f(x) - f(p) - J_pf(x-p)|}{\lVert x - p\rVert} <\frac{\varepsilon}{2}\\
+    \implies |f(x) - f(p) - J_pf(x-p)| < \frac{\varepsilon \delta}{2}
+\end{gather*}
+Now, we apply triangle inequality:
+\begin{gather*}
+    |f(x) - f(p)| \geq ||J_p f(x-p)| - |f(x) - f(p) - J_pf(x-p)||\\
+    = ||J_p f(\delta v)| - |f(x) - f(p) - J_pf(x-p)||\\
+    = |\delta|J_p f(v)| - |f(x) - f(p) - J_pf(x-p)||\\
+    = |\delta(1+\varepsilon) - |f(x) - f(p) - J_pf(x-p)||\\
+    \geq \delta(1+\varepsilon) - \frac{\varepsilon\delta}{2} \quad \text{since }\varepsilon,\delta>0 \text{ and } \delta(1+\varepsilon) - |f(x) - f(p) - J_pf(x-p)| > 0\\
+    \geq \delta + \frac{\varepsilon\delta}{2} > \delta = \lVert x-p \rVert
+\end{gather*}
+Therefore, we found $x = p + \delta v$ and $y = p$ s.t $|f(x) - f(y)| > \lVert x-y \rVert$.
+
+\end{document} 

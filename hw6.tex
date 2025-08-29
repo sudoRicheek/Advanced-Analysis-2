@@ -1,0 +1,134 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+
+\title{Homework 6 --  Due 11th April}
+\author{\textbf{Richeek Das -- 66113700}}
+
+\begin{document}
+
+\maketitle
+
+\textbf{Problem 1. }
+\begin{gather*}
+    f_1(u,v,x,y) = u^2 + xv - y\\
+    f_2(u,v,x,y) = v^2 + yu - x
+\end{gather*}
+Now, these being polynomials, $f = (f_1,f_2)^T$ is $C^1$ on $\R^4$. The jacobian is:
+\begin{gather*}
+    A = \begin{pmatrix}
+        v  & -1 & 2u & x \\
+        -1 & u  & y  & 2v
+    \end{pmatrix} = (A_1, A_2)
+\end{gather*}
+Now, $f(0, 1, -1, 1) = (1+0-1, 1 -1 -0) = (0,0)$. And
+\begin{gather*}
+    \det A_2 = 4uv - xy
+\end{gather*}
+$A_2(0,1,-1,1) = 4(-1) - 0 = -4 \neq 0$. Hence, the Jacobian is invertible at (0,1). Therefore, by theorem 12, there exist differentiable functions $u = f(x,y), v = g(x,y)$ defined in a neighborhood of $(0,1)$ such that $f(0,1) = -1$ and $g(0,1) = 1$.
+\\~
+
+
+\textbf{Problem 2. } Define the Lagrange function:
+\begin{gather*}
+    L(x,y,\lambda) = \frac{1}{2}(x^n + y^n) + \lambda (x+y-l)
+\end{gather*}
+Therefore, we find $(x,y,\lambda)$ such that it is a critical pt of $L$:
+\begin{gather*}
+    \frac{\partial L}{\partial x} = \frac{n}{2}x^{n-1} + \lambda = 0\\
+    \frac{\partial L}{\partial y} = \frac{n}{2}y^{n-1} + \lambda = 0\\
+    \frac{\partial L}{\partial \lambda} = x + y - l = 0
+\end{gather*}
+This means, $x^{n-1} = y^{n-1}$. If $n=1$, then $z = \frac{l}{2}$, so a constant. If $n > 1$, since $l > 0$, we have $x=y$. Therefore $x = \frac{l}{2} = y$. The second derivative test from Thm 14 confirms that this is the minima when $n>1$ and a critical point when $n=1$.
+\\~
+
+Now we know that the minimum value subject to the constraint happens at $(\frac{l}{2},\frac{l}{2})$. For any $a,b \geq 0$, let $l=a+b$. We have at $(\frac{l}{2},\frac{l}{2})$:
+\begin{gather*}
+    \frac{1}{2}\left[ \left(\frac{a+b}{2}\right)^n  + \left(\frac{a+b}{2}\right)^n\right] \leq \frac{1}{2}\left(a^n+b^n\right)\\
+    \implies \left(\frac{a+b}{2}\right)^n \leq \frac{1}{2}\left(a^n+b^n\right)
+\end{gather*}
+\\~
+
+\textbf{Problem 3. } Let $f(s,t)$ be continuous on $[0,1] \times [0,1]$. Denote $D(x,y) := \{(s,t): 0 \leq s \leq x, 0 \leq t \leq y\}$, $\forall x,y\in (0,1)$. Define $F(x,y) = \int_{D(x,y)} f(s,t) dsdt$. We want to show that $F(x,y)$ is $C^1$ on $(0,1) \times (0,1)$.
+\\~
+
+Since, $f(s,t)$ is continuous on $[0,1] \times [0,1]$, we can write $F(x,y)$ as an iterated integral:
+\begin{gather*}
+    F(x,y) = \int_0^x \int_0^y f(s,t) dsdt = \int_0^y \int_0^x f(s,t) dtds
+\end{gather*}
+Now, we can calculate the partial derivatives using FTC. Since $f(s,t)$ is continuous, the integrals $\int_0^y f(s,t) ds$ and $\int_0^x f(s,t) dt$ are continuous functions of $s$ and $t$ for fixed $y$ and $x$ respectively.
+\begin{gather*}
+    \frac{\partial F}{\partial x} (x,y) = \int_{0}^y f(x,t)dt \quad \text{using first form}\\
+    \frac{\partial F}{\partial y} (x,y) = \int_{0}^x f(s,y)ds \quad \text{using second form}
+\end{gather*}
+Now, it is clear that $\frac{\partial F}{\partial x} (x,y)$ and $\frac{\partial F}{\partial y} (x,y)$ are continuous on $x$ and $y$ for fixed $y$ and $x$ respectively. But we need to show they are unconditionally continuous to establish that $F$ is in $C^1$. We want to show:
+\begin{gather*}
+    \lim_{(x,y) \to (x_0,y_0)} \frac{\partial F}{\partial x} (x,y) = \frac{\partial F}{\partial x} (x_0,y_0), \quad \forall (x_0,y_0) \in (0,1)\times (0,1)
+\end{gather*}
+Consider,
+\begin{gather*}
+    \left|\frac{\partial F}{\partial x} (x,y) - \frac{\partial F}{\partial x} (x_0,y_0)\right| = \left| \int_{0}^y f(x,t)dt - \int_{0}^{y_0} f(x_0,t)dt \right|\\
+    = \left| \int_{0}^y f(x,t)dt - \int_{0}^{y_0} f(x,t)dt + \int_{0}^{y_0} f(x,t)dt - \int_{0}^{y_0} f(x_0,t)dt \right|\\
+    \leq \left| \int_{0}^y f(x,t)dt - \int_{0}^{y_0} f(x,t)dt \right| + \left| \int_{0}^{y_0} f(x,t)dt - \int_{0}^{y_0} f(x_0,t)dt \right|\\
+    = \left| \int_{y_0}^y f(x,t)dt \right| + \left| \int_{0}^{y_0} f(x,t)- f(x_0,t) dt \right|
+\end{gather*}
+By EVT, $f(x,t)$ is uniformly bounded on $[0, 1] \times [0, 1]$ by some $M$. Therefore,
+\begin{gather*}
+    \left| \int_{y_0}^y f(x,t)dt \right| \leq M \lVert y-y_0 \rVert \to 0 \text{ as } y \to y_0
+\end{gather*}
+Secondly, $f$ is continuous on a compact set, making it uniformly continuous. For any $\varepsilon > 0$, $\exists \delta > 0$ such that if $\lVert (x,t) - (x_0,t) \rVert < \delta$ then $\lVert f(x,t) - f(x_0,t) \rVert < \varepsilon$. Then,
+\begin{gather*}
+    \left| \int_{0}^{y_0} f(x,t)- f(x_0,t) dt \right| \leq \int_{0}^{y_0} \left| f(x,t)- f(x_0,t) \right| dt\\
+    < \varepsilon y_0 \leq \varepsilon
+\end{gather*}
+Therefore, $\frac{\partial F}{\partial x}$ is continuous. Similarly, $\frac{\partial F}{\partial y}$ is continuous. Since both partial derivatives exist and are continuous, the function is $C^1$ on $(0,1) \times (0,1)$.
+\\~
+
+
+
+\textbf{Problem 4. } We need to show that any countable set $E \subset \R^n$, $\forall \varepsilon > 0$ can be enclosed in a countable collection of boxes $\{R_k\}_{k=1}^{\infty} \in \R^n$ s.t (i) $E \subset \cup_{k=1}^{\infty} R_k$ (ii) $\sum_{k=1}^{\infty} |R_k| < \varepsilon$.
+\\~
+
+Let $E = \{e_1,e_2, \cdots,\}$ be the countable set in $\R^n$. Now consider boxes (hypercubes) $B_i$ centered around $e_i$ with side length $\frac{\varepsilon^{1/n}}{2^i}$ in each dimension. Then,
+\begin{gather*}
+    \text{vol}(B_i) = \left( \frac{\varepsilon^{1/n}}{2^{i+1}} \right)^n = \frac{\varepsilon}{2^{(i+1)\cdot n}}\\
+    \sum_{i=1}^k \text{vol}(B_i) = \sum_{i=1}^k \frac{\varepsilon}{2^{(i+1)\cdot n}} = \varepsilon \sum_{i=1}^k \frac{1}{2^{(i+1)\cdot n}} \\
+    \leq \varepsilon \sum_{i=1}^{\infty} \frac{1}{2^{(i+1)\cdot n}} = \varepsilon \frac{1/2^{2n}}{1 - 1/2^n} = \frac{\varepsilon}{2^n(2^n - 1)} 
+\end{gather*}
+Now clearly, $E \subset \cup_{i=1}^{\infty} B_i$ and $\sum_{i=1}^{\infty} |B_i| \leq \frac{\varepsilon}{2^n(2^n - 1)} < \varepsilon, \forall n\geq 1$. Therefore, every countable set $E \subset \R^n$ is a null set.
+\\~
+
+
+\textbf{Problem 5. } Let $D \subset \R^n$ be a box and $E \subset D$ is a null set in $\R^n$. Suppose $\phi: D \to \R^n$ is a $C^1$ map. We want to show that $\phi(E)$ is a null set in $\R^n$.
+\\~
+
+Since $\phi \in C^1$ on the compact set $D$, $J\phi$ is bounded on $D$. There exists $M > 0$ such that $\lVert J\phi(x) \rVert \leq M, \forall x \in D$. For any $x,y \in B$ ($B$ be any box in $D$), by MVT, we have:
+\begin{gather*}
+    \lVert \phi(x) - \phi(y) \rVert \leq M \lVert x-y \rVert
+\end{gather*}
+If $B$ is a box with side length $s$, then its diameter is $s \sqrt{n}$. the diameter of $\phi(B)$ is at most $Ms\sqrt{n}$. Then $\phi(B)$ is contained in a box with side length $2Ms$. Therefore,
+\begin{gather*}
+    \text{vol}(\phi(B)) \leq (2Ms)^n = (2M)^n \text{vol}(B)
+\end{gather*}
+
+Since, $E$ is a null set, for any $\varepsilon > 0$, there exists a countable collection of boxes $\{B_i\}$ such that $E \subset \sup_{i=1}^{\infty} B_i$ and $\sum_{i=1}^{\infty} |B_i| < \frac{\varepsilon}{(2M)^n}$.
+\begin{gather*}
+    \phi(E) \subset \phi(\cup_{i=1}^{\infty} B_i) \subset \cup_{i=1}^{\infty} \phi (B_i)\\
+    \text{vol}(\phi(E)) \leq \sum_{i=1}^{\infty} \text{vol}(\phi(B)) < (2M)^n \frac{\varepsilon}{(2M)^n} = \varepsilon
+\end{gather*}
+Therefore, based on the last 2 statements, $\phi(E)$ is a null set.
+\\~
+
+
+
+
+\end{document} 

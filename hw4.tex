@@ -1,0 +1,95 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+
+\title{Homework 4 --  Due 7th March}
+\author{\textbf{Richeek Das -- 66113700}}
+
+\begin{document}
+
+\maketitle
+
+\textbf{Problem 1. } (a) Yes. By definition, $f(x,y)$ is continuous at $(x_0,y_0)$ if:
+\begin{gather*}
+    \lim_{(x,y) \to (x_0,y_0)} f(x,y) = f(x_0,y_0)
+\end{gather*}
+This implies that $\forall \varepsilon >0, \exists \delta >0: \forall (x,y)$ with $\sqrt{(x-x_0)^2 + (y-y_0)^2} < \delta$ we have $|f(x,y) - f(x_0,y_0)| < \varepsilon$, assuming real-valued function.
+\\~
+
+Now if we set $y=y_0$ and $x \to x_0$, then $(x,y_0) \to (x_0,y_0)$. Then $\forall \varepsilon >0, \exists \delta >0: \forall (x,y_0)$ with $\sqrt{(x-x_0)^2 + (y_0-y_0)^2} < \delta$ implies $|f(x,y_0) - f(x_0,y_0)| < \varepsilon$. Therefore, continuity.
+\\~
+
+(b) No. Let's take an example
+\begin{gather*}
+    f(x,y) =
+    \begin{cases}
+    \frac{xy}{x^2 + y^2} & (x,y) \neq (0,0)\\
+    0 & (x,y) = (0,0)
+    \end{cases}
+\end{gather*}
+Clearly, 
+\begin{gather*}
+    f(0,y) = 0, \forall y\\
+    f(x,0) = 0, \forall x
+\end{gather*}
+and both are continuous at $(0,0)$. But $f(x,x) = \frac{1}{2}$ and since the value depends on the direction taken, according to the proposition proved in class, the limit doesn't exist.
+\\~
+
+\textbf{Problem 2. }
+
+\textbf{Forward direction proof:}
+\\~
+
+Since $\lim_{x\to x_0} f(x) = A$, $\forall \varepsilon > 0, \exists \delta >0: $ whenever $x \in N^*(x_0,\delta_0)$ satisfies $\lVert x-x_0 \rVert < \delta$ we have $|f(x) - A| < \varepsilon$. Since $x(t)$ is continuous and $x(t) \to x_0$ as $t \to 1$, $\exists t_0 \in [0, 1)$ such that for all $t \in (t_0, 1)$ we have, $\lVert x(t) - x_0 \rVert < \delta$. This implies $|f(x(t)) - A| < \varepsilon, \forall t \in (t_0, 1)$. Thus, $\lim_{t\to 1}f(x(t)) = A$.
+\\~
+
+\textbf{Backward direction proof:}
+\\~
+
+
+We will prove this by contradiction. Let $\lim_{x\to x_0} f(x) \neq A$. Then there exists $\varepsilon_0 > 0: \forall \delta >0, \exists x: 0 < \lVert x-x_0 \rVert < \delta$ and $|f(x) - A| \geq \varepsilon_0$.
+
+Choose a sequence $\delta_n = \frac{1}{n}$. There exists $x_n: 0 < \lVert x_n-x_0 \rVert <\frac{1}{n}$ and $\lVert f(x_n) - A \rVert \geq \varepsilon$. Now define $x(t)$ as a continuous curve such that $x(1- 1/n) = x_n$. Then $\lim_{t \to 1} x(t) = x_0$, but $\lim_{t \to 1} f(x(t)) \neq A$. This contradicts the assumption that $\lim_{t\to 1}f(x(t)) = A$ for all continuous curves.
+\\~
+
+\textbf{Problem 3. } $f(x,y)$ is a continuous function on $D = \{(x,y): x^2 + y^2=1\}$ such that $f$ is not a constant. Let's parameterize the circle $D$ using $\theta$: $x = \cos \theta, y = \sin \theta$. Define a new function $g(\theta) = f(\cos \theta, \sin \theta)$. $g(\theta)$ is continuous on $[0, 4\pi]$ since $f$ is continuous. Since $g(\theta)$ is continuous on the compact set $[0, 4\pi]$, it attains a maximum and minimum. Let $M$ and $m$ be the maxima and minima. Since $f$ is not constant $M > m$. Now $m < c < M$. There exists $\theta_1, \theta_2 \in [0, 2\pi]:\, g(\theta_1) = M, g(\theta_2) = m$. This follows from Extreme Value Theorem in $\R$.
+\\~
+
+Wlog, lets assume $\theta_1 < \theta_2$ and consider the interval $[\theta_1, \theta_2]$. By IVT, there exists $\theta_a \in (\theta_1,\theta_2): g(\theta_a) = c$. Consider the interval $[\theta_2, \theta_1+2\pi]$. By IVT, again $\exists \theta_b \in (\theta_2, \theta_1+2\pi): g(\theta_b) = c$. Having separate intervals, it is obvious that $\theta_a \neq \theta_b$.
+\\~
+
+Let $(x_1,y_1) = (\cos \theta_a, \sin\theta_a)$ and $(x_2,y_2) = (\cos \theta_b, \sin\theta_b)$, then $f(x_1,y_1) = f(x_2,y_2) = c$. Further, by the bijective property of the initial transformation, since $\theta_a\neq \theta_b$, $(x_1,y_1) \neq (x_2,y_2)$.
+\\~
+
+\textbf{Problem 4. } The total derivative of $f$ at each point $(x,y) \in D$ is a linear map $Df(x,y) = (\partial_xf(x,y), \partial_y f(x,y))^{\intercal}$. Hence, $Df(x,y) = (0, 0)^{\intercal}$. This means, the total derivative is identically zero at every point in $D$. This implies, we have a locally constant function on a connected open set. From $5080$ we know that this implies the function is constant for all metric spaces.
+\\~
+
+\textbf{Problem 5. } We use the mean value theorem in each direction. For any two points $(x_1,y_1), (x_2,y_2) \in D$, by MVT we have points $\alpha \in (a,b),\beta \in (c,d)$ such that:
+\begin{gather*}
+    f(x_2,y_1) - f(x_1,y_1) = \frac{\partial f}{\partial x} (\alpha, y_1)(x_2 - x_1)\\
+    f(x_2,y_2) - f(x_2,y_1) = \frac{\partial f}{\partial y} (x_1,\beta)(y_2 - y_1) \\
+    \implies |f(x_2,y_2) - f(x_1,y_1)| \leq \left| \frac{\partial f}{\partial x} (\alpha, y_1)  \right| | x_2 - x_1 | + \left|\frac{\partial f}{\partial y} (x_1,\beta) \right| | y_2 - y_1 |
+\end{gather*}
+We also know that the partial derivatives are bounded, $\exists M_x,M_y$ constants:
+\begin{gather*}
+    \left| \frac{\partial f}{\partial x} (x,y) \right| \leq M_x, \, \left| \frac{\partial f}{\partial y} (x,y) \right| \leq M_y, \, \forall (x,y) \in D\\
+    \implies |f(x_2,y_2) - f(x_1,y_1)| \leq M_x | x_2 - x_1 | + M_y | y_2 - y_1 |
+\end{gather*}
+Now $\forall \varepsilon > 0$, choose $\delta = \frac{\varepsilon}{3 \max (M_x, M_y)}$. For any two points with $\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2} < \delta$, implies $|x_2-x_1| < \delta$ and $|y_2 - y_1|<\delta$.
+\begin{gather*}
+    |f(x_2,y_2) - f(x_1,y_1)| \leq M_x\delta + M_y\delta = \delta (M_x + M_y)\\
+    = \frac{\varepsilon (M_x+M_y)}{3 \max (M_x, M_y)} \leq \frac{2 \varepsilon}{3} < \varepsilon
+\end{gather*}
+Therefore $\forall (x_1,y_1),(x_2,y_2) \in D$ if $\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2} < \delta$, then $|f(x_2,y_2) - f(x_1,y_1)| < \varepsilon$, hence uniformly continuous.
+
+
+\end{document} 
